@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            width: 100vw;
+            overflow-x: hidden;
+        }
+
+        .outBox {
+            width: 40%;
+            height: 100vh;
+            margin: 0 auto;
+            background-color: #fafafa;
+        }
+
+        .inBox {
+            margin-left: 50px;
+        }
+
+        h1 {
+            padding-top: 10px;
+        }
+
+        h1,
+        .h {
+            text-align: center;
+        }
+
+        .h {
+            padding-top: 10px;
+        }
+
+        .label {
+            font-size: 20px;
+            margin-top: 40px;
+        }
+
+        .inPut {
+            width: 80%;
+            height: 40px;
+            margin-top: 5px;
+        }
+
+        .inPut[placeholder] {
+            padding-left: 10px;
+        }
+
+        .inPut:focus {
+            background-color: #f4f3f3;
+        }
+
+        .regBox {
+            width: 80%;
+            height: 30px;
+            background-color: #eeececf3;
+            padding-left: 10px;
+            margin-top: 10px;
+        }
+
+        .btnBox {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 50px;
+            transform: translateX(-25px);
+
+        }
+
+        button {
+            padding: 10px 30px;
+            margin: 60px 0;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="outBox">
+        <h1>회원가입</h1>
+        <div class="h">정규식으로 즉시 검증합니다. 저장/전송 기능은 포함하지 않았습니다</div>
+        <div class="inBox">
+            <div class="label"><strong>아이디</strong></div>
+            <input id="userId" class="inPut" type="text" placeholder="아이디는 영문자로 시작, 영문자와 숫자만 허용 (5~12자)" />
+            <div class="regBox"><code>
+                정규식: /^[a-zA-Z][a-zA-Z0-9]{4,11}$/;
+            </code></div>
+            <div class="label"><strong>비밀번호</strong></div>
+            <input id="userPw" class="inPut" type="text" placeholder="비밀번호는 영문, 숫자 조합 (8자 이상)" />
+            <div class="regBox"><code>
+                정규식: /^(?=.*[a-zA-Z])(?=.*[\d])[a-zA-Z\d]{8,}$/;
+            </code></div>
+            <div class="label"><strong>비밀번호 확인</strong></div>
+            <input id="userPwc" class="inPut" type="text" placeholder="확인을 위해 다시 입력해주세요" />
+
+            <div class="label"><strong>이름</strong></div>
+            <input id="userName" class="inPut" type="text" placeholder="이름을 입력해주세요" />
+            <div class="regBox"><code>
+                정규식: /^[가-힣]{2,4}$/;
+            </code></div>
+            <div class="label"><strong>휴대폰 번호</strong></div>
+            <input id="userNum" class="inPut" type="text" placeholder="번호를 입력해주세요" />
+            <div class="regBox"><code>
+                정규식: /^\d{3}-\d{3,4}-\d{4}$|^\d{11,}/;
+            </code></div>
+            <div class="btnBox">
+                <button onclick="check()">가입하기</button>
+                <button onclick="reset()">초기화</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function check() {
+            let userId = document.getElementById("userId").value
+            let userPw = document.getElementById("userPw").value
+            let userPwc = document.getElementById("userPwc").value
+            let userName = document.getElementById("userName").value
+            let userNum = document.getElementById("userNum").value
+
+            let regexId = /^[a-zA-Z][a-zA-Z0-9]{4,11}$/;
+            let regexPw = /^(?=.*[a-zA-Z])(?=.*[\d])[a-zA-Z\d]{8,}$/;
+            let regexName = /^[가-힣]{2,4}$/;
+            let regexNum = /^\d{3}-\d{3,4}-\d{4}$|^\d{11,}$/;
+
+            if (!regexId.test(userId)) {
+                alert("아이디를 다시 입력하세요 \n영문자로 시작, 영문자와 숫자만 허용 (5~12자)")
+                return
+            }
+            if (!regexPw.test(userPw)) {
+                alert("비밀번호를 다시 입력하세요 \n비밀번호는 영문, 숫자 조합 (8자 이상)")
+                return
+            }
+            if (!userPwc == userPw) {
+                alert("비밀번호가 일치하지 않습니다")
+            }
+            if (!regexName.test(userName)) {
+                alert("이름을 다시 입력하세요")
+                return
+            }
+            if (!regexNum.test(userNum)) {
+                alert("번호를 다시 입력하세요")
+                return
+            }
+            alert('가입 성공')
+        }
+
+        function reset() {
+            let userId = document.getElementById("userId").value = ""
+            let userPw = document.getElementById("userPw").value = ""
+            let userPwc = document.getElementById("userPwc").value = ""
+            let userName = document.getElementById("userName").value = ""
+            let userNum = document.getElementById("userNum").value = ""
+        } 
+    </script>
+</body>
+
+</html>

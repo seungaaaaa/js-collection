@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body {
+            width: 100vw;
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .clock {
+            width: 300px;
+            height: 300px;
+            border: 10px solid gold;
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .time {
+            font-size: 25px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="clock">
+        <div class="time"></div>
+        <div class="day"></div>
+    </div>
+
+    <script>
+        let clock = document.querySelector('.clock')
+        let time = document.querySelector('.time')
+        let day = document.querySelector('.day')
+        let today = new Date();
+        let yo = today.getDay()
+        let day1 = ''
+
+        switch (yo) {
+            case 0:
+                day1 = "일요일"
+                break
+            case 1:
+                day1 = "월요일"
+                break
+            case 2:
+                day1 = "화요일"
+                break
+            case 3:
+                day1 = "수요일"
+                break
+            case 4:
+                day1 = "목요일"
+                break
+            case 5:
+                day1 = "금요일"
+                break
+            case 6:
+                day1 = "토요일"
+                break
+        }
+
+        setInterval(function () {
+            let today = new Date();
+
+            if (today.getHours() >= 12) {
+                ampm = 'PM'
+                hour = today.getHours() - 12
+            } else {
+                ampm = 'AM'
+                hour = today.getHours
+            }
+
+
+            time.innerHTML = `${ampm} ${hour} : ${today.getMinutes()} : ${today.getSeconds()}`
+        }, 1000)
+
+        day.innerHTML = `${today.getFullYear()}년 ${today.getMonth() + 1}월 ${today.getDate()}일 ${day1}`
+
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .outBox,
+        .outBox2 {
+            display: flex;
+            width: 100%;
+            overflow: hidden;
+        }
+
+        .rolling {
+            display: flex;
+            gap: 10px;
+        }
+
+        .logo {
+            width: 250px;
+            height: 150px;
+            border: 1px solid darkgray;
+            border-radius: 45%;
+
+        }
+
+        .last {
+            margin-right: 10px;
+        }
+
+        img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+        }
+
+        .rolling {
+            animation: move1 linear infinite 50s;
+        }
+
+        #clone {
+            animation: move1 linear infinite 50s;
+        }
+
+        #clone2 {
+            animation: move2 linear infinite 50s;
+        }
+
+        #clone3 {
+            animation: move2 linear infinite 50s;
+        }
+
+        @keyframes move1 {
+            100% {
+                transform: translateX(-100%);
+            }
+
+            0% {
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes move2 {
+            0% {
+                transform: translateX(-100%);
+            }
+
+            100% {
+                transform: translateX(0);
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="outBox">
+        <div class="rolling">
+        </div>
+    </div>
+    <div class="outBox2">
+
+    </div>
+
+    <script>
+
+        let outBox = document.querySelector('.outBox')
+        let outBox2 = document.querySelector('.outBox2')
+        let rolling = document.querySelector('.rolling')
+
+        for (let i = 1; i < 35; i++) {
+            let div = document.createElement('div')
+            div.className = 'logo'
+            let img = document.createElement('img')
+            if (i <= 9) {
+                img.setAttribute('src', '../img/rolling/logo_0' + i + '.png')
+            } else {
+                img.setAttribute('src', '../img/rolling/logo_' + i + '.png')
+            }
+            rolling.appendChild(div)
+            div.appendChild(img)
+        }
+
+
+        let clone = rolling.cloneNode(true)
+        clone.id = 'clone'
+        outBox.appendChild(clone)
+
+        let clone2 = rolling.cloneNode(true)
+        let clone3 = clone2.cloneNode(true)
+        clone2.id = 'clone2'
+        clone3.id = 'clone3'
+        outBox2.appendChild(clone2)
+        outBox2.insertBefore(clone3, outBox2.firstChild)
+
+    </script>
+</body>
+
+</html>
